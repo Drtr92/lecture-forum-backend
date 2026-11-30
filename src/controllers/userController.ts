@@ -108,7 +108,7 @@ const login = async (req: Request, res: Response) => {
 
         const token = jwtUtility.generateToken(user.id);
 
-        // user 변수 안에 있는 내용 중 deletedAt과 password는 제외하고 나머지만 safe
+        // user 변수 안에 있는 내용 중 deletedAt과 password는 제외하고 나머지만 safeUserInfo에 저장
         const { password: _, deletedAt, ...safeUserInfo } = user;
 
         res.status(200).json ({
@@ -116,10 +116,14 @@ const login = async (req: Request, res: Response) => {
             token,
         });
     } catch (error) {
-        // 1. req에 값이 부족할 때
-        // 2. userName이 DB에 없을 때
-        // 3. password가 일치하지 않을 때
-        // 4. 나머지 알지 못하는 에러가 날 때
+        if (error instanceof Error) {
+            if (error.message === "INVALID_CREDENTIALS") {
+                res.status(401).json({ message: "아이디 또는 비밀번호가 일치하지 않습니다."});
+                return;
+            }
+        }
+        console.log(error);
+        res.status(500).json({ message: "로그인 처리 중 서버 에러가 발생했습니다." });
     }
 }
 
