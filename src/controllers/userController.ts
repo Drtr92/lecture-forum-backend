@@ -118,6 +118,8 @@ const login = async (req: Request, res: Response) => {
     } catch (error) {
         // 1. req에 값이 부족할 때
         // 2. userName이 DB에 없을 때
+        // 3. password가 일치하지 않을 때
+        // 4. 나머지 알지 못하는 에러가 날 때
     }
 }
 
