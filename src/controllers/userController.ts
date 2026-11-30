@@ -5,6 +5,7 @@ import passwordUtility from "../utils/password/passwordUtility.ts";
 import { CreateUserInputType } from "../schemas/user/createUser.ts";
 import { Prisma } from "../generated/prisma/client.ts";
 import jwtUtility from "../utils/jwt/jwtUtility.ts";
+import { LoginInputType } from "../schemas/login.ts";
 
 // userController 라는 이름의 "user"는
 // 경로 상에서 /user로 시작되는 요청이 들어오게 되는 곳이라서 userController임
@@ -20,7 +21,7 @@ const createUser = async (req: Request, res: Response) => {
     // 1. 프론트엔드에서 보내온 정보를 편지에서 읽고
     try {
         const { username, password, nickname, email, phoneNumber, gender, role } = req.body;
-        //
+
         // 2. 그 정보가 옳은지 판단하고
         // 2-1. 안맞으면 처리가 안됐다는 내용으로 택배를 보내고
         const validateUser: CreateUserInputType = {
@@ -84,7 +85,7 @@ const login = async (req: Request, res: Response) => {
     try {
         // login 이라는 기능은,
         // 들어온 비밀번호 값과 데이터베이스에서 조회해서 가져온 비밀번호 값을 비교하는 일
-        const { username, password } = req.body;
+        const { username, password }: LoginInputType = req.body;
 
         const user = await userService.getUserByUsername(username);
         if (!user || user.deletedAt) {
