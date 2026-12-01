@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import userRouter from "./routes/userRouter.ts";
 import cors from "cors";
+import adminRouter from "./routes/admin/adminRouter.ts";
 
 // 환경설정 파일을 불러오는 도구가 필요함 => 그래서 설치한게 dotenv 패키지
 // 환경설정 파일을 불러오는 dotenv 패키지 호출
@@ -34,6 +35,8 @@ app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use("/user", userRouter);
 // app.use("/post", postRouter);
 // app.use("/notice", noticeRouter);
+
+app.use("/admin", adminRouter);
 
 // ----------------- Express 구동 부 --------------------
 

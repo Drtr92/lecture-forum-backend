@@ -1,6 +1,3 @@
-
-
-
 // middleware,
 // Express가 내부적으로 각 계층을 넘어가는데, 중간에 가로채서 무언가 목적을 달성시키는 함수
 // middleware의 함수는, (req, res, next) => {} 의 모양이어야 함
