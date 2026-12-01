@@ -91,7 +91,7 @@ export const requiredAdmin = (req: AuthRequest, res: Response, next: NextFunctio
         return;
     }
     next();
-}
+};
 
 
 

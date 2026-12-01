@@ -5,7 +5,6 @@
 // res : 앞으로 외부로 내보내야 되는 박스
 // next : 다음 함수로 진행하는 명령
 
-
 // 이 파일에는 들어오는 값이 정상적인지 체크하는 기능을 가진 미들웨어를 작성
 import { ZodType } from "zod";
 import { NextFunction, Request, Response } from "express";
@@ -34,7 +33,6 @@ export const validate = (schema: ZodType) => {
         next();
     }
 }
-
 
 
 // 원래의 미들웨어 방식으로 만들었다면, 매개변수가 끼어들 자리가 없어짐
