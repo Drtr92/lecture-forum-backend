@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { CreateCategoryInputType } from "../../schemas/category/createCategory.ts";
 import { CategoryCreateInput } from "../../generated/prisma/models/Category.ts";
-import categoryService from "../../services/categorySevice.ts";
+import categoryService from "../../services/categoryService.ts";
 import { Prisma } from "../../generated/prisma/client.ts";
 
 const createCategory = async (req: Request, res: Response) => {
