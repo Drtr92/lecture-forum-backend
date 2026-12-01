@@ -1,8 +1,9 @@
 import { Request, Response, NextFunction } from "express";
 import * as core from "express-serve-static-core";
-import type { User } from "../generated/prisma/client.ts";
+import  { RoleType, User } from "../generated/prisma/client.ts";
 import jwtUtility from "../utils/jwt/jwtUtility.ts";
 import userService from "../services/userService.ts";
+import jwt from "jsonwebtoken";
 
 // 사용자 권한 검증 미들웨어
 // (req: Request , res: Response ,next: NextFunction) => {}
@@ -33,7 +34,7 @@ interface AuthRequest<
 export const authenticate = async (req: AuthRequest, res: Response, next: NextFunction) => {
     try {
     // 1. 요청자는 편지봉투(header)에 신분증 token를 꺼내서, 이게 있으면 복호화를 통해 { id : ? }
-    // 신분증 정보는 HTTP 메세지 중 header 부분에 'Authorization'이라는 키에 담도록 약속
+    // 신분증 정보는 HTTP 메세지 중 header 부분에 "Authorization"이라는 키에 담도록 약속
     // express는 자동으로 'Authorization' 키에 존재하는 값을 authorization 프로퍼티에 담도록 되어있음
     const authHeader = req.headers.authorization;
 
@@ -66,5 +67,28 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
     req.user = user;
     next();
 
-    } catch (error) {}
+    } catch (error) {
+        if (error instanceof jwt.TokenExpiredError) {
+            res.status(401).json({ message: "토큰이 만료되었습니다." });
+            return;
+        }
+        if (error instanceof jwt.JsonWebTokenError) {
+            res.status(401).json({
+                message: "유효하지 않은 토큰 형식입니다. 다시 로그인해주세요."
+            })
+        }
+        res.status(500).json({ message: "인증 처리 중 서버 에러가 발생되었습니다." });
+    }
+    
+    // 관리자인지를 확인하는 미들웨어 <- authenticate 의 바로 다음에 나와야 되는 녀석
+    const requiredAdmin = (req: AuthRequest, res: Response, next: NextFunction) => {
+        if (!req.user) {
+            res.status(401).json({ message: "인증 정보가 없습니다. 먼저 로그인 해주세요."});
+        }
+    }
+        if (req.user.role !== RoleType.ADMIN ) {
+            res.status(403).json({ message: "해당 기능에 접근할 수 있는 관리자 권한이 없습니다." });
+        }
+
+    // 사용자인지를 확인하는 미들웨어
 };
