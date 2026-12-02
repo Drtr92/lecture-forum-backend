@@ -77,6 +77,7 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
             return;
         }
         res.status(500).json({ message: "인증 처리 중 서버 에러가 발생되었습니다." });
+        return;
     }
 };
 
