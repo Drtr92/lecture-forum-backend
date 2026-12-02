@@ -1,8 +1,8 @@
-// userService 라는 이름의 "user"는
-// 데이터베이스에서 user 테이블과 상호작용 하는 일꾼이라서 userService임
-
 import prisma from "../config/prisma.ts";
 import { UserCreateInput } from "../generated/prisma/models/User.ts";
+
+// userService 라는 이름의 "user"는
+// 데이터베이스에서 user 테이블과 상호작용 하는 일꾼이라서 userService임
 
 const createUser = async (data: UserCreateInput) => {
     // User 객체를 받아서
