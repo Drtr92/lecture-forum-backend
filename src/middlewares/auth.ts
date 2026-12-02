@@ -94,6 +94,4 @@ export const requiredAdmin = (req: AuthRequest, res: Response, next: NextFunctio
     next();
 };
 
-
-
 // 사용자인지를 확인하는 미들웨어
