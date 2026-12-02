@@ -31,14 +31,14 @@ const createCategory = async (req: Request, res: Response) => {
         if (error instanceof Prisma.PrismaClientKnownRequestError) {
             if (error.code === "P2002") {
                 res.status(400).json({
-                    message: "이미 존재하는 카테고리 이름 입니다."
+                    message: "이미 존재하는 카테고리 이름 입니다.",
                 });
                 return;
             }
         }
         res.status(500).json({
-            message: "카테고리 생성 중 서버 에러가 발생되었습니다."
-        })
+            message: "카테고리 생성 중 서버 에러가 발생되었습니다.",
+        });
     }
 };
 
@@ -51,13 +51,13 @@ const updateCategory = async (req: Request<{ id: string }>, res: Response) => {
         const id = Number(req.params.id);
         if (isNaN(id)) {
             res.status(400).json({
-                message: "유효하지 않은 카테고리 ID입니다."
+                message: "유효하지 않은 카테고리 ID입니다.",
             });
             return;
         }
 
-        const { name }: AdminUpdateCategoryInputType = req.body;    // 입력값의 타입
-        const input: CategoryUpdateInput = { name };                // DB에 업데이트 요청을 하기 위한 객체 타입 <- Prisma의 타입
+        const { name }: AdminUpdateCategoryInputType = req.body; // 입력값의 타입
+        const input: CategoryUpdateInput = { name }; // DB에 업데이트 요청을 하기 위한 객체 타입 <- Prisma의 타입
         const result = await categoryService.updateCategory(id, input);
 
         res.status(200).json({
@@ -68,11 +68,42 @@ const updateCategory = async (req: Request<{ id: string }>, res: Response) => {
         if (error instanceof Prisma.PrismaClientKnownRequestError) {
             if (error.code === "P2002") {
                 res.status(409).json({
-                    message: "이미 존재하는 카테고리 명입니다."
+                    message: "이미 존재하는 카테고리 명입니다.",
                 });
                 return;
             }
             if (error.code === "P2025") {
+                res.status(404).json({
+                    message: "카테고리를 찾을 수 없습니다.",
+                });
+                return;
+            }
+        }
+        res.status(500).json({
+            message: "서버 에러가 발생했습니다.",
+        });
+        return;
+    }
+};
+
+// id값만 동적라우팅으로 입력 받아서, 현재 상태를 읽고 반대되는 값으로 저장하는 일
+const toggleCategoryStatus = async (req: Request<{ id: string }>, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+        if (isNaN(id)) {
+            res.status(400).json({
+                message: "유효하지 않은 카테고리 ID 입니다.",
+            });
+            return;
+        }
+        const result = await categoryService.toggleCategoryStatus(id);
+        res.status(200).json({
+            message: "카테고리의 상태가 변경되었습니다.",
+            data: result,
+        })
+    } catch (error) {
+        if (error instanceof Error) {
+            if (error.message === "CATEGORY_NOT_FOUND") {
                 res.status(404).json({
                     message: "카테고리를 찾을 수 없습니다."
                 });
@@ -80,14 +111,13 @@ const updateCategory = async (req: Request<{ id: string }>, res: Response) => {
             }
         }
         res.status(500).json({
-            message: "서버 에러가 발생했습니다."
+            message: "카테고리 변경 중 서버 에러가 발생되었습니다."
         });
-        return;
     }
 };
-
 
 export default {
     createCategory,
     updateCategory,
+    toggleCategoryStatus,
 };
