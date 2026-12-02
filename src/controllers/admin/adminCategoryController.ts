@@ -8,7 +8,7 @@ import categoryService from "../../services/categoryService.ts";
 import { Prisma } from "../../generated/prisma/client.ts";
 import { AdminUpdateCategoryInputType } from "../../schemas/category/updateCategory.ts";
 
-const getCategoryList = async (req: Request, res: Response) => {
+const getCategoryList = async (_: Request, res: Response) => {
     try {
         const result = await categoryService.getCategoryList();
         res.status(200).json({
@@ -19,7 +19,7 @@ const getCategoryList = async (req: Request, res: Response) => {
         // 목록이 있다, 없다
         res.status(500).json({
             message: "카테고리 목록 조회 중 서버 에러가 발생되었습니다."
-        })
+        });
     }
 }
 
