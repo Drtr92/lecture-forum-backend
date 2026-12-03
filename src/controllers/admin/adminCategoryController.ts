@@ -45,7 +45,7 @@ const createCategory = async (req: Request, res: Response) => {
     } catch (error) {
         if (error instanceof Prisma.PrismaClientKnownRequestError) {
             if (error.code === "P2002") {
-                res.status(400).json({
+                res.status(409).json({
                     message: "이미 존재하는 카테고리 이름 입니다.",
                 });
                 return;
