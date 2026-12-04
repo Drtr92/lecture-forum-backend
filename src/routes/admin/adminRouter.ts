@@ -12,6 +12,6 @@ router.use(authenticate);
 router.use(requiredAdmin);
 
 router.use("/category", adminCategoryRouter);
-router.use("user", adminUserRouter);
+router.use("/user", adminUserRouter);
 
 export default router;

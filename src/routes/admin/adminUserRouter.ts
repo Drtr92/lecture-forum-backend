@@ -9,7 +9,7 @@ const router = Router();
 router.get("/:id",adminUserController.getUserById)
 router.post("/create", validate(adminCreateUserSchema), adminUserController.createUser);
 router.patch("/:id", validate(adminUpdateUserSchema), adminUserController.updateUser);
-router.delete("/")
+router.delete("/:id", adminUserController.deleteUser);
 
 export default router;
 

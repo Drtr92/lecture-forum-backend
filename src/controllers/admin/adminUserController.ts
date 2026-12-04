@@ -95,21 +95,21 @@ const updateUser = async (req: Request<{ id: string }>, res: Response) => {
         });
     } catch (error) {
         if (error instanceof Prisma.PrismaClientKnownRequestError) {
-            // Prisma error 객체 내부에서 code 항목 값이 "P2002"인 것은
-            // 중복값이 있을 때의 에러코드임
             if (error.code === "P2002") {
                 const errorMessage = error.message;
 
                 if (errorMessage.includes("nickname")) {
-                    res.status(409).json({ message: "이미 사용 중인 닉네임 입니다." });
+                    res.status(409).json({ message: "이미 사용 중인 닉네임입니다." });
                 }
                 if (errorMessage.includes("email")) {
-                    res.status(409).json({ message: "이미 사용 중인 이메일 입니다." });
+                    res.status(409).json({ message: "이미 사용 중인 이메일입니다." });
                 }
+            } else if (error.code === "P2025") {
+                res.status(404).json({ message: "변경할 대상 사용자가 존재하지 않습니다." });
             }
         }
         console.log(error);
-        res.status(500).json({ message: "유저 생성 중 오류가 발생되었습니다." });
+        res.status(500).json({ message: "유저 변경 중 오류가 발생되었습니다." });
     }
 };
 
@@ -142,12 +142,11 @@ const deleteUser = async (req: Request<{ id: string }>, res: Response) => {
         }
         if (error instanceof Prisma.PrismaClientKnownRequestError) {
             if (error.code === "P2025") {
-                res.status(404).json({
-                    message: "사용자를 찾을 수 없습니다.",
-                });
+                res.status(404).json({ message: "삭제할 대상 사용자가 존재하지 않습니다." });
                 return;
             }
         }
+        res.status(500).json({ message: "사용자 삭제 중 서버 오류가 발생되었습니다." });
     }
 };
 
