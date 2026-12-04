@@ -5,7 +5,7 @@ import passwordUtility from "../utils/password/passwordUtility.ts";
 import { CreateUserInputType } from "../schemas/user/createUser.ts";
 import { Prisma } from "../generated/prisma/client.ts";
 import jwtUtility from "../utils/jwt/jwtUtility.ts";
-import { LoginInputType } from "../schemas/login.ts";
+import { LoginInputType } from "../schemas/user/login.ts";
 
 // userController 라는 이름의 "user"는
 // 경로 상에서 /user로 시작되는 요청이 들어오게 되는 곳이라서 userController임

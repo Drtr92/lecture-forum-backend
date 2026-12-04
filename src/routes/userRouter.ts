@@ -2,7 +2,7 @@ import { Router } from "express";
 import userController from "../controllers/userController.ts";
 import { validate } from "../middlewares/validate.ts";
 import { createUserSchema } from "../schemas/user/createUser.ts";
-import { loginSchema } from "../schemas/login.ts";
+import { loginSchema } from "../schemas/user/login.ts";
 
 // 회원과 관련된 라우터 모음
 

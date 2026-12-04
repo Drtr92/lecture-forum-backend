@@ -1,5 +1,5 @@
 import prisma from "../config/prisma.ts";
-import { UserCreateInput } from "../generated/prisma/models/User.ts";
+import { UserCreateInput, UserUpdateInput } from "../generated/prisma/models/User.ts";
 
 // userService 라는 이름의 "user"는
 // 데이터베이스에서 user 테이블과 상호작용 하는 일꾼이라서 userService임
@@ -50,8 +50,16 @@ const getUserById = async (id: number) => {
     });
 };
 
+const updateUser = async (id: number, input: UserUpdateInput) => {
+    return await prisma.user.update({
+        data: input,
+        where: { id: id }
+    })
+}
+
 export default {
     createUser,
     getUserByUsername,
     getUserById,
+    updateUser,
 };
