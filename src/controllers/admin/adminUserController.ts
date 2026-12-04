@@ -69,9 +69,8 @@ const createUser = async (req: Request, res: Response) => {
 
 const updateUser = async (req: Request<{ id: string }>, res: Response) => {
     try {
-        const id = req.params.id;
-        const parseId = Number(id);
-        if (isNaN(parseId)) {
+        const id = Number(req.params.id);
+        if (isNaN(id)) {
             throw new Error("유효하지 않은 사용자 ID 입니다.");
         }
         // 들어온 req.body 의 내용을 분해
@@ -87,7 +86,7 @@ const updateUser = async (req: Request<{ id: string }>, res: Response) => {
         }
 
         // prisma 요청
-        const result = await userService.updateUser(parseId, input);
+        const result = await userService.updateUser(id, input);
 
         // 프론트에게 res 전달
         res.status(200).json({
