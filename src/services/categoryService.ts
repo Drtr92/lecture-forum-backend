@@ -59,6 +59,7 @@ const toggleCategoryStatus = async (id: number) => {
 
 export default {
     getCategoryList,
+    getCategoryByID,
     createCategory,
     updateCategory,
     toggleCategoryStatus,
