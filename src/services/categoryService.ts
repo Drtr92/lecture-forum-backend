@@ -2,7 +2,7 @@ import prisma from "../config/prisma.ts";
 import { CategoryCreateInput, CategoryUpdateInput } from "../generated/prisma/models/Category.ts";
 import { CategoryState } from "../generated/prisma/enums.ts";
 
-const getCategoryByID = async (id: number) => {
+const getCategoryById = async (id: number) => {
     return await prisma.category.findUnique({ where: { id } });
 };
 
@@ -26,7 +26,7 @@ const createCategory = async (data: CategoryCreateInput) => {
 };
 
 const updateCategory = async (id: number, data: CategoryUpdateInput) => {
-    // UPDATE category SET name = '뭐뭐' WHERE id - 2;
+    // UPDATE category SET name = '뭐뭐' WHERE id = 2;
 
     // data 라는 매개변수에 { name: '뭐뭐' }
     // update 메소드도 create와 마찬가지로, 업데이트가 "끝난" category
@@ -42,7 +42,7 @@ const toggleCategoryStatus = async (id: number) => {
     // id 값으로 조회해서 category 정보를 가져오고
     // SELECT 쿼리는 prisma의 어떤 메서드?
     // SELECT * FROM category WHERE id = 2
-    const category = await getCategoryByID(id);
+    const category = await getCategoryById(id);
     if (!category) {
         throw new Error("CATEGORY_NOT_FOUND");
     }
@@ -53,13 +53,13 @@ const toggleCategoryStatus = async (id: number) => {
     const input: CategoryUpdateInput = {
         status: newStatus,
     }
-    // service가 service를 호충
+    // service가 service를 호출
     return await updateCategory(id, input);
 };
 
 export default {
     getCategoryList,
-    getCategoryByID,
+    getCategoryById,
     createCategory,
     updateCategory,
     toggleCategoryStatus,

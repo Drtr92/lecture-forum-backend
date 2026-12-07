@@ -33,7 +33,7 @@ const getCategoryById = async (req: Request<{ id: string }>, res: Response) => {
             return;
         }
 
-        const result = await categoryService.getCategoryByID(id);
+        const result = await categoryService.getCategoryById(id);
         if (!result) {
             throw new Error("CATEGORY_NOT_FOUND");
         }

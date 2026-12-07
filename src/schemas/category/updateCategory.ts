@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 export const adminUpdateCategorySchema = z.object({
-    id: z.number(),
     name: z
         .string()
         .min(1, "카테고리명을 입력해주세요")

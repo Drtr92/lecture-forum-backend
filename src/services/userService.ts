@@ -51,12 +51,12 @@ const getUserById = async (id: number) => {
 };
 
 const getUserList = async (page: number, size: number) => {
-    const users = prisma.user.findMany({
+    const users = await prisma.user.findMany({
         orderBy: {
-            id: "desc"
+            id: "desc",
         },
-        skip: (page - 1) * size,     // 넘기다 , 지나쳐야 되는 항목의 갯수
-        take: size,                  // 가져오다 , 가져와야 되는 항목의 갯수
+        skip: (page - 1) * size, // 넘기다 , 지나쳐야 되는 항목의 갯수
+        take: size, // 가져오다 , 가져와야 되는 항목의 갯수
     });
 
     const total = await prisma.user.count();
