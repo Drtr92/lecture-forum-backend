@@ -50,6 +50,25 @@ const getUserById = async (id: number) => {
     });
 };
 
+const getUserList = async (page: number, size: number) => {
+    const users = prisma.user.findMany({
+        orderBy: {
+            id: "desc"
+        },
+        skip: (page - 1) * size,     // 넘기다 , 지나쳐야 되는 항목의 갯수
+        take: size,                  // 가져오다 , 가져와야 되는 항목의 갯수
+    });
+
+    const total = await prisma.user.count();
+
+    return {
+        page,       // page와 size도 같이 넣어주는 이유는,
+        size,       // 기본값이 적용 될 경우, 프론트엔드는 몇 페이지의 몇 개인지 모름. 그러니까 같이 넣어줌
+        list: users,
+        total,
+    };
+};
+
 const updateUser = async (id: number, input: UserUpdateInput) => {
     return await prisma.user.update({
         data: input,
@@ -61,5 +80,6 @@ export default {
     createUser,
     getUserByUsername,
     getUserById,
+    getUserList,
     updateUser,
 };
