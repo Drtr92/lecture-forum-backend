@@ -49,8 +49,7 @@ model User {
   address2    String?
   gender      GenderType
   role        RoleType   @default(USER)
-
-  posts Post[]
+  posts       Post[]
 }
 
 model Category {
@@ -59,8 +58,7 @@ model Category {
   updatedAt DateTime      @updatedAt
   name      String        @unique
   status    CategoryState @default(ACTIVE)
-
-  posts Post[]
+  posts     Post[]
 }
 
 model Post {
