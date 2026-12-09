@@ -13,7 +13,14 @@ const createPost = async (data: PostCreateInput) => {
     });
 };
 
-const updatePost = async (data: PostUpdateInput) => {}
+const updatePost = async (id: number, data: PostUpdateInput) => {
+    return await prisma.post.update({
+        data,
+        where: {
+            id
+        }
+    });
+}
 
 export default {
     getPostById,

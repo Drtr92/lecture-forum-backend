@@ -40,7 +40,7 @@ const createPost = async (req: AuthRequest, res: Response) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ message: "게시글 생성 중 오류가 발생했습니다." });
+        res.status(500).json({ message: "게시글 작성 중 서버 오류가 발생되었습니다." });
     }
 };
 
@@ -74,7 +74,7 @@ const updatePost = async (req: AuthRequest, res: Response) => {
                 message: "게시글 수정에 대한 권한이 존재하지 않습니다."
             });
             return;
-        };
+        }
 
         // req.body 에서 입력값 꺼내고
         // 서비스에게 보낼 update 재조립
@@ -88,6 +88,11 @@ const updatePost = async (req: AuthRequest, res: Response) => {
         };
 
         // 서비스에게 보내고
+        const result = await postService.updatePost(id, input);
+        res.status(200).json({
+            message: "게시글 수정이 성공되었습니다.",
+            date: result,
+        });
     } catch (error) {
 
     }

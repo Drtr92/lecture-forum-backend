@@ -71,7 +71,7 @@ model Post {
   // 게시글 내용이 담겨야 하는 'content' 는 191자론 너무 모자람.
   // DB의 타입이 VARCHAR(191)이 아닌, text 라는 타입으로 바꿔주고 싶음
   content     String    @db.Text
-  view        Int       @default(0)
+  views       Int       @default(0)
   // 투표글이 아니라 일반글을 적게도 허용해주고 싶음
   // status를 통해 "NORMAL" | "VOTE" 로 나누어 제어할 수 있지만,
   // 굳이 그렇게 status를 추가하지 않고, NULL 이라면 일반글로 처리하도록 설계.
