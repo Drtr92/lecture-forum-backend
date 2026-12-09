@@ -94,7 +94,10 @@ const updatePost = async (req: AuthRequest, res: Response) => {
             date: result,
         });
     } catch (error) {
-
+        console.log(error);
+        res.status(500).json({
+            message: "게시글 수정 중 서버 에러가 발생되었습니다.",
+        });
     }
 };
 

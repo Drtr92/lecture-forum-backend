@@ -9,5 +9,6 @@ const router = Router();
 
 router.post("/", authenticate, validate(createPostSchema), postController.createPost);
 router.patch("/:id", authenticate, validate(updatePostSchema), postController.updatePost);
+router.delete("/:id", authenticate, postController.deletePost);
 
 export default Router;
