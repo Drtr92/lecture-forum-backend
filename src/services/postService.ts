@@ -1,6 +1,5 @@
 import { PostCreateInput, PostUpdateInput } from "../generated/prisma/models/Post.ts";
 import prisma from "../config/prisma.ts";
-import {AuthRequest} from "../middlewares/auth.ts";
 
 const getPostById = async (id: number) => {
     return await prisma.post.findUnique({
@@ -10,7 +9,7 @@ const getPostById = async (id: number) => {
 
 const createPost = async (data: PostCreateInput) => {
     return await prisma.post.create({
-        data
+        data,
     });
 };
 
@@ -18,16 +17,13 @@ const updatePost = async (id: number, data: PostUpdateInput) => {
     return await prisma.post.update({
         data,
         where: {
-            id
-        }
+            id,
+        },
     });
-}
-
-const deletePost = async (req: AuthRequest, res: Response) => {};
+};
 
 export default {
     getPostById,
     createPost,
     updatePost,
-    deletePost
 };
