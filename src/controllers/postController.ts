@@ -31,7 +31,7 @@ const getPostById = async (req: AuthRequest, res: Response) => {
 
         res.status(200).json({
             message: "게시글을 성공적으로 불러왔습니다.",
-            date: result,
+            data: result,
         });
     } catch (error) {
         console.log(error);
@@ -125,7 +125,7 @@ const updatePost = async (req: AuthRequest, res: Response) => {
         const result = await postService.updatePost(id, input);
         res.status(200).json({
             message: "게시글 수정이 성공되었습니다.",
-            date: result,
+            data: result,
         });
     } catch (error) {
         console.log(error);
@@ -175,7 +175,7 @@ const deletePost = async (req: AuthRequest, res: Response) => {
         const result = await postService.updatePost(id, input);
         res.status(200).json({
             message: "게시글 삭제가 성공되었습니다.",
-            date: result,
+            data: result,
         });
     } catch (error) {
         console.log(error);

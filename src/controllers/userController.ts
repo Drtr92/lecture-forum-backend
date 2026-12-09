@@ -20,7 +20,7 @@ import { LoginInputType } from "../schemas/user/login.ts";
 const createUser = async (req: Request, res: Response) => {
     // 1. 프론트엔드에서 보내온 정보를 편지에서 읽고
     try {
-        const { username, password, nickname, email, phoneNumber, gender, role } = req.body;
+        const { username, password, nickname, email, phoneNumber, gender } = req.body;
 
         // 2. 그 정보가 옳은지 판단하고
         // 2-1. 안맞으면 처리가 안됐다는 내용으로 택배를 보내고

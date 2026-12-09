@@ -7,9 +7,9 @@ import { updatePostSchema } from "../schemas/post/updatePost.ts";
 
 const router = Router();
 
-router.get("/id", authenticate, postController.getPostById);
+router.get("/:id", authenticate, postController.getPostById);
 router.post("/", authenticate, validate(createPostSchema), postController.createPost);
 router.patch("/:id", authenticate, validate(updatePostSchema), postController.updatePost);
 router.delete("/:id", authenticate, postController.deletePost);
 
-export default Router;
+export default router;
