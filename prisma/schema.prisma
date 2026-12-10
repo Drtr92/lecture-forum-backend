@@ -87,4 +87,8 @@ model Post {
   user       User     @relation(fields: [userId], references: [id])
   categoryId Int
   category   Category @relation(fields: [categoryId], references: [id])
+
+  // 노션 12.10 더미노트 참고
+  @@index([userId]) // => WHERE userId = ?
+  @@index([categoryId]) // => WHERE categoryId = ?
 }
