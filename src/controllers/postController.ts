@@ -256,8 +256,9 @@ const votePost = async (req: AuthRequest<{ id: string }>, res: Response) => {
             if (error.code === "P2002") {
                 // 중복 값이 있을 때의 에러 코드
                 res.status(409).json({
-                    message: "이미 투표 이력이 이미 존재합니다."
+                    message: "투표 이력이 이미 존재합니다."
                 });
+                return;
             }
             if (error.code === "P2025") {
                 // 연결하려고 하는 대상이 존재하지 않을 때의 에러 코드
