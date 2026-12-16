@@ -69,12 +69,12 @@ async function seedPost(count: number) {
             for (let i = 0; i < count; i++) {
                 const topic = mockPostList[Math.floor(Math.random() * mockPostList.length)];
                 if (!topic) {
-                    return;
+                    break;
                 }
 
                 const user = users[Math.floor(Math.random() * users.length)];
                 if (!user) {
-                    return;
+                    break;
                 }
 
                 const dummyData: PostCreateInput = {
