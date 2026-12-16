@@ -27,7 +27,7 @@ async function seedVotes(count: number) {
             // 문제는 이 투표 수가 사용자 수를 넘으면 안됨
             // 사용자가 60명, 800번을 반복 이라믄 안대
 
-            const targetVoteCount = Math.min(Math.floor(Math.random() * 30) + 5, newUsers.length);
+            const targetVoteCount = Math.min(Math.floor(Math.random() * count) + 5, newUsers.length);
 
             // 투표하는 사용자 목록을 먼저 준비할 것임
             // 장점1 : 데이터베이스에 절대 겹치지 않음 => 오류가 나지 않음
