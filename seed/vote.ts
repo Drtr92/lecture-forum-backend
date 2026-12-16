@@ -23,6 +23,7 @@ async function seedVotes(count: number) {
         }
 
         for (const post of posts) {
+            if (!post.option1Text || !post.option2Text) continue;
             // 하나의 글에 몇 번의 투표가 이루어 질지도 랜덤화 함
             // 문제는 이 투표 수가 사용자 수를 넘으면 안됨
             // 사용자가 60명, 800번을 반복 이라믄 안대
