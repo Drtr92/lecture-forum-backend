@@ -24,8 +24,13 @@ const updateReply = async (id: number, input: ReplyUpdateInput) => {
     });
 }
 
+const deleteReply = () => {
+
+}
+
 export default {
     createReply,
     getReplyById,
     updateReply,
+    deleteReply,
 };
