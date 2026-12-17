@@ -1,7 +1,7 @@
 import { Response } from "express";
 import {AuthRequest} from "../middlewares/auth.ts";
-import {CreateReplyInputType} from "../schemas/reply/createReply.ts";
-import {ReplyCreateInput} from "../generated/prisma/models/Reply.ts";
+import {ReplyInputType} from "../schemas/reply/replySchema.ts";
+import { ReplyCreateInput, ReplyUpdateInput } from "../generated/prisma/models/Reply.ts";
 import replyService from "../services/replyService.ts";
 import {PrismaClientKnownRequestError} from "../generated/prisma/internal/prismaNamespace.ts";
 
@@ -24,7 +24,7 @@ const createReply = async (req: AuthRequest<{ postId: string }>, res: Response) 
             return;
         }
 
-        const { content }: CreateReplyInputType = req.body;
+        const { content }: ReplyInputType = req.body;
 
         const input: ReplyCreateInput = {
             content,
@@ -41,16 +41,65 @@ const createReply = async (req: AuthRequest<{ postId: string }>, res: Response) 
     } catch (error) {
         if (error instanceof PrismaClientKnownRequestError) {
             res.status(404).json({
-                message: "존재하지 않는 게시물 입니다."
+                message: "존재하지 않는 게시물 입니다.",
             });
             return;
         }
+        res.status(500).json({
+            message: "댓글 등록 중 서버 에러가 발생되었습니다.",
+        });
     }
-    res.status(500).json({
-        message: "댓글 등록 중 서버 에러가 발생되었습니다."
-    });
+}
+
+const updateReply = async (req: AuthRequest<{ replyId: string }>, res: Response) => {
+    try {
+        const user = req.user;
+        if (!user) {
+            res.status(401).json({
+                message: "로그인이 필요한 서비스입니다.",
+            });
+            return;
+        }
+        const replyId = Number(req.params.replyId);
+        if (isNaN(replyId)) {
+            res.status(400).json({
+                message: "수정하려고 하는 댓글을 확인할 수 없습니다.",
+            });
+            return;
+        }
+        const { content }: ReplyInputType = req.body;
+
+        // 지금 수정하려고 하는 replyId의 댓글이 userId 사람이 쓴 게 맞는지 체크
+        const prev = await replyService.getReplyById(replyId);
+        if (!prev) {
+            res.status(404).json({
+                message: "수정하려고 하는 댓글을 확인할 수 없습니다."
+            });
+            return;
+        }
+        if (prev.userId !== user.id) {
+            res.status(403).json({
+                message: "댓글을 수정할 권한이 존재하지 않습니다."
+            });
+            return;
+        }
+        // 수정
+        const input : ReplyUpdateInput = {
+            content,
+        };
+        const result = await replyService.updateReply(replyId, input);
+        res.status(200).json({
+            message: "댓글 수정이 완료되었습니다.",
+            data: result,
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "댓글 수정 중 서버 에러가 발생되었습니다."
+        });
+    }
 }
 
 export default {
     createReply,
+    updateReply,
 }

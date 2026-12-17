@@ -1,6 +1,13 @@
 import prisma from "../config/prisma.ts";
-import { ReplyCreateInput } from "../generated/prisma/models/Reply.ts";
+import { ReplyCreateInput, ReplyUpdateInput } from "../generated/prisma/models/Reply.ts";
 
+const getReplyById = async (id: number) => {
+    return await prisma.reply.findUnique({
+        where: {
+            id,
+        }
+    })
+};
 
 const createReply = async(input: ReplyCreateInput) => {
     return await prisma.reply.create({
@@ -8,4 +15,17 @@ const createReply = async(input: ReplyCreateInput) => {
     })
 }
 
-export default createReply;
+const updateReply = async (id: number, input: ReplyUpdateInput) => {
+    return await prisma.reply.update({
+        where: {
+            id
+        },
+        data: input
+    });
+}
+
+export default {
+    createReply,
+    getReplyById,
+    updateReply,
+};
