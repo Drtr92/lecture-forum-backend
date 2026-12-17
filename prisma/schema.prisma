@@ -51,7 +51,7 @@ model User {
   role        RoleType   @default(USER)
   posts       Post[]
   votes       Vote[]
-  replies Reply[]
+  replies     Reply[]
 }
 
 model Category {
@@ -90,7 +90,7 @@ model Post {
   categoryId Int
   category   Category @relation(fields: [categoryId], references: [id])
   votes      Vote[]
-  replies Reply[]
+  replies    Reply[]
 
   // 노션 12.10 더미노트 참고
   @@index([userId]) // => WHERE userId = ?
@@ -117,15 +117,16 @@ model Vote {
 }
 
 model Reply {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  content   String   @db.Text
+  id        Int       @id @default(autoincrement())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  content   String    @db.Text
 
   userId Int
-  user User @relation(fields: [userId], references: [id])
+  user   User @relation(fields: [userId], references: [id])
   postId Int
-  post Post @relation(fields: [postId], references: [id])
+  post   Post @relation(fields: [postId], references: [id])
 
   @@index([userId])
   @@index([postId])

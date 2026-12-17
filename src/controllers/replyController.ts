@@ -115,7 +115,6 @@ const deleteReply = async (req: AuthRequest<{ replyId: string }>, res: Response)
             });
             return;
         }
-        const { content }: ReplyInputType = req.body;
 
         // 지금 수정하려고 하는 replyId의 댓글이 userId 사람이 쓴 게 맞는지 체크
         const prev = await replyService.getReplyById(replyId);
