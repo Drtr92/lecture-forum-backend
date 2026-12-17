@@ -6,8 +6,9 @@ import {ReplySchema} from "../schemas/reply/replySchema.ts";
 
 const router = Router();
 
+router.get("/:postId", authenticate, replyController.getReplyList);
 router.post("/:postId", authenticate, validate(ReplySchema), replyController.createReply);
-router.put("/replyId", authenticate, validate(ReplySchema), replyController.updateReply);
-router.delete("/replyId", authenticate, replyController.deleteReply);
+router.put("/:replyId", authenticate, validate(ReplySchema), replyController.updateReply);
+router.delete("/:replyId", authenticate, replyController.deleteReply);
 
 export default router;

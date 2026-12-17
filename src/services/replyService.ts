@@ -5,32 +5,62 @@ const getReplyById = async (id: number) => {
     return await prisma.reply.findUnique({
         where: {
             id,
-        }
-    })
+        },
+    });
 };
 
-const createReply = async(input: ReplyCreateInput) => {
+const getReplyList = async (postId: number, page: number, size: number) => {
+    const list = await prisma.reply.findMany({
+        where: {
+            postId,
+            deleteAt: null,
+        },
+        orderBy: { id: "desc" },
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    nickname: true,
+                },
+            },
+        },
+        take: size,
+        skip: (page - 1) * size,
+    });
+
+    const total = await prisma.reply.count({
+        where: {
+            postId,
+            deletedAt: null,
+        },
+    });
+
+    return {
+        page,
+        size,
+        list,
+        total,
+    };
+};
+
+const createReply = async (input: ReplyCreateInput) => {
     return await prisma.reply.create({
         data: input,
-    })
-}
+    });
+};
 
 const updateReply = async (id: number, input: ReplyUpdateInput) => {
     return await prisma.reply.update({
         where: {
-            id
+            id,
         },
-        data: input
+        data: input,
     });
-}
-
-const deleteReply = () => {
-
-}
+};
 
 export default {
-    createReply,
     getReplyById,
+    getReplyList,
+    createReply,
     updateReply,
-    deleteReply,
 };
