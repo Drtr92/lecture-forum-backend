@@ -51,6 +51,7 @@ model User {
   role        RoleType   @default(USER)
   posts       Post[]
   votes       Vote[]
+  replies Reply[]
 }
 
 model Category {
@@ -89,6 +90,7 @@ model Post {
   categoryId Int
   category   Category @relation(fields: [categoryId], references: [id])
   votes      Vote[]
+  replies Reply[]
 
   // 노션 12.10 더미노트 참고
   @@index([userId]) // => WHERE userId = ?
@@ -110,6 +112,21 @@ model Vote {
   // postId에 unique를 걸면 모든 사람 중 한사람만이 그 글에 투표가 가능해짐 (x)
   // 'A가 1번 게시글엔 한 번만 투표가 가능하다' => userId와 postId에 동시에 unique를 걸어야 함
   @@unique([userId, postId])
+  @@index([userId])
+  @@index([postId])
+}
+
+model Reply {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  content   String   @db.Text
+
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+  postId Int
+  post Post @relation(fields: [postId], references: [id])
+
   @@index([userId])
   @@index([postId])
 }
