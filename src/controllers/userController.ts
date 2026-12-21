@@ -92,13 +92,13 @@ const createUser = async (req: Request, res: Response) => {
                 const errorMessage = error.message;
 
                 if (errorMessage.includes("username")) {
-                    res.status(409).json({ message: "이미 사용 중인 아이디 입니다." });
+                    return res.status(409).json({ message: "이미 사용 중인 아이디 입니다." });
                 }
                 if (errorMessage.includes("nickname")) {
-                    res.status(409).json({ message: "이미 사용 중인 닉네임 입니다." });
+                    return res.status(409).json({ message: "이미 사용 중인 닉네임 입니다." });
                 }
                 if (errorMessage.includes("email")) {
-                    res.status(409).json({ message: "이미 사용 중인 이메일 입니다." });
+                    return res.status(409).json({ message: "이미 사용 중인 이메일 입니다." });
                 }
             }
         }
