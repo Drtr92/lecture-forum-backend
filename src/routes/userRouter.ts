@@ -18,9 +18,6 @@ router.post("/create", validate(createUserSchema), userController.createUser);
 // /update -> 회원수정 담당
 router.patch("/", authenticate, validate(updateUserSchema), userController.updateUser);
 
-// /withdraw -> 탈퇴 담당
-router.delete("/delete", () => {});
-
 // /login -> 로그인 담당
 router.post("/login", validate(loginSchema), userController.login);
 

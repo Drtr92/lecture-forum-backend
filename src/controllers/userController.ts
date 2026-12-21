@@ -10,6 +10,7 @@ import { UpdateUserInputType } from "../schemas/user/updateUser.ts";
 import { AuthRequest } from "../middlewares/auth.ts";
 import { UpdatePasswordInputType } from "../schemas/user/updatePassword.ts";
 import PasswordUtility from "../utils/password/passwordUtility.ts";
+import { PrismaClientKnownRequestError } from "../generated/prisma/internal/prismaNamespace.ts";
 
 // userController 라는 이름의 "user"는
 // 경로 상에서 /user로 시작되는 요청이 들어오게 되는 곳이라서 userController임
@@ -175,19 +176,19 @@ const updateUser = async (req: AuthRequest, res: Response) => {
 
     } catch (error) {
         // 닉네임이 중복됐을 때
-        if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error instanceof PrismaClientKnownRequestError) {
             if (error.code === "P2002") {
                 const errorMessage = error.message;
 
                 if (errorMessage.includes("nickname")) {
-                    res.status(409).json({ message: "이미 사용 중인 닉네임 입니다." });
+                    return res.status(409).json({ message: "이미 사용 중인 닉네임 입니다." });
                 }
                 if (errorMessage.includes("email")) {
-                    res.status(409).json({ message: "이미 사용 중인 이메일 입니다." });
+                    return res.status(409).json({ message: "이미 사용 중인 이메일 입니다." });
                 }
             }
             if (error.code === "P2025") {
-                return res.status(404).json({ message: "사용자를 찾을 수 없습니다."});
+                return res.status(404).json({ message: "사용자를 찾을 수 없습니다." });
             }
         }
         console.log(error);
@@ -227,7 +228,7 @@ const updatePassword = async (req: AuthRequest, res: Response) => {
         });
     } catch (error) {
         if (error instanceof Error) {
-            if (error.message == "INVALID_CREDENTIALS") {
+            if (error.message === "INVALID_CREDENTIALS") {
                 return res.status(401).json({
                     message: "사용자 정보 변경 권한이 존재하지 않습니다.",
                 });
