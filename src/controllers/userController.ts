@@ -8,6 +8,8 @@ import jwtUtility from "../utils/jwt/jwtUtility.ts";
 import { LoginInputType } from "../schemas/user/login.ts";
 import { UpdateUserInputType } from "../schemas/user/updateUser.ts";
 import { AuthRequest } from "../middlewares/auth.ts";
+import { UpdatePasswordInputType } from "../schemas/user/updatePassword.ts";
+import PasswordUtility from "../utils/password/passwordUtility.ts";
 
 // userController 라는 이름의 "user"는
 // 경로 상에서 /user로 시작되는 요청이 들어오게 되는 곳이라서 userController임
@@ -193,9 +195,55 @@ const updateUser = async (req: AuthRequest, res: Response) => {
     }
 };
 
+const updatePassword = async (req: AuthRequest, res: Response) => {
+    try {
+        const loginUser = req.user;
+        if (!loginUser) {
+            return res.status(403).json({
+                message: "로그인이 필요한 서비스힙니다.",
+            });
+        }
+        const userId = loginUser.id;
+        const { prevPassword, nextPassword }: UpdatePasswordInputType = req.body;
+
+        const user = await userService.getUserById(userId);
+        if (!user || user.deletedAt) {
+            throw new Error("INVALID_CREDENTIALS");
+        }
+
+        const isValid = await passwordUtility.verifyPassword(prevPassword, user.password);
+        if (!isValid) {
+            throw new Error("INVALID_CREDENTIALS");
+        }
+
+        const data: UserUpdateInput = {
+            password: await PasswordUtility.hashPassword(nextPassword),
+        };
+
+        const result = await userService.updateUser(userId, data);
+        res.status(200).json({
+            message: "비밀번호 수정이 완료되었습니다.",
+            data: result,
+        });
+    } catch (error) {
+        if (error instanceof Error) {
+            if (error.message == "INVALID_CREDENTIALS") {
+                return res.status(401).json({
+                    message: "사용자 정보 변경 권한이 존재하지 않습니다.",
+                });
+            }
+        }
+        console.log(error);
+        res.status(500).json({
+            message: "사용자 비밀번호 변경 작업 중 서버 오류가 발생되었습니다.",
+        });
+    }
+}
+
 export default {
     createUser,
     updateUser,
     login,
-    getMe
+    getMe,
+    updatePassword,
 };

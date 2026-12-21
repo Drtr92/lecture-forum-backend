@@ -5,6 +5,7 @@ import { createUserSchema } from "../schemas/user/createUser.ts";
 import { loginSchema } from "../schemas/user/login.ts";
 import { authenticate } from "../middlewares/auth.ts";
 import { updateUserSchema } from "../schemas/user/updateUser.ts";
+import { updatePasswordSchema } from "../schemas/user/updatePassword.ts";
 
 // 회원과 관련된 라우터 모음
 
@@ -22,5 +23,7 @@ router.delete("/delete", () => {});
 
 // /login -> 로그인 담당
 router.post("/login", validate(loginSchema), userController.login);
+
+router.put("/", authenticate, validate(updatePasswordSchema), userController.updatePassword);
 
 export default router;
