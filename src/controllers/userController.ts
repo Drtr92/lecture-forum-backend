@@ -160,7 +160,7 @@ const updateUser = async (req: AuthRequest, res: Response) => {
         const user = req.user;
         if (!user) {
             return res.status(403).json({
-                message: "로그인이 필요한 서비스힙니다."
+                message: "로그인이 필요한 서비스입니다."
             });
         }
         const userId = user.id;
@@ -201,7 +201,7 @@ const updatePassword = async (req: AuthRequest, res: Response) => {
         const loginUser = req.user;
         if (!loginUser) {
             return res.status(403).json({
-                message: "로그인이 필요한 서비스힙니다.",
+                message: "로그인이 필요한 서비스입니다.",
             });
         }
         const userId = loginUser.id;
