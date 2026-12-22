@@ -6,7 +6,6 @@ import {
     InquiryWhereUniqueInput,
 } from "../generated/prisma/models/Inquiry.ts";
 
-
 const getInquiryList = async (userId: number, page: number, size: number) => {
     
     const where: InquiryWhereInput = {
