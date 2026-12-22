@@ -225,7 +225,7 @@ const updatePassword = async (req: AuthRequest, res: Response) => {
         const { password, ...abc } = result;
         res.status(200).json({
             message: "비밀번호 수정이 완료되었습니다.",
-            data: result,
+            data: abc,
         });
     } catch (error) {
         if (error instanceof Error) {
