@@ -102,7 +102,7 @@ const updateInquiry = async (req: AuthRequest<{ inquiryId: string }>, res: Respo
         // 기존 정보를 조회해서 조건에 맞으면 통과, 아니면 실패
         const inquiry = await inquiryService.getInquiry(userId, inquiryId);
         if (!inquiry || inquiry.deletedAt || inquiry.userId !== user.id || inquiry.answer) {
-            res.status(403).json({
+            return res.status(403).json({
                 message: "1:1 문의를 수정할 권한이 없습니다.",
             });
         }
@@ -148,7 +148,7 @@ const deleteInquiry = async (req: AuthRequest<{ inquiryId: string }>, res: Respo
         // 기존 정보를 조회해서 조건에 맞으면 통과, 아니면 실패
         const inquiry = await inquiryService.getInquiry(userId, inquiryId);
         if (!inquiry || inquiry.deletedAt || inquiry.userId !== user.id || inquiry.answer) {
-            res.status(403).json({
+            return res.status(403).json({
                 message: "1:1 문의를 삭제할 권한이 없습니다.",
             });
         }

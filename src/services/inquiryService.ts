@@ -54,14 +54,9 @@ const updateInquiry = async (input: InquiryUpdateInput, where: InquiryWhereUniqu
     });
 }
 
-const deleteInquiry = async (inquiryId: number) => {
-
-}
-
 export default {
     getInquiryList,
     getInquiry,
     createInquiry,
     updateInquiry,
-    deleteInquiry,
 }
