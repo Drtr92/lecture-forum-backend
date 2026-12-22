@@ -144,7 +144,7 @@ model Inquiry {
   answeredAt DateTime?
 
   userId Int
-  user   User? @relation(fields: [userId], references: [id])
+  user   User @relation(fields: [userId], references: [id])
 
   @@index([userId])
 }

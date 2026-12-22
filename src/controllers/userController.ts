@@ -222,6 +222,7 @@ const updatePassword = async (req: AuthRequest, res: Response) => {
         };
 
         const result = await userService.updateUser(userId, data);
+        const { password, ...abc } = result;
         res.status(200).json({
             message: "비밀번호 수정이 완료되었습니다.",
             data: result,
