@@ -1,8 +1,11 @@
 import { Response } from "express";
 import { AuthRequest } from "../middlewares/auth.ts";
 import inquiryService from "../services/inquiryService.ts";
-import { CreateInquiryInputType } from "../schemas/inquiry/createInquiry.ts";
-import { InquiryCreateInput } from "../generated/prisma/models/Inquiry.ts";
+import {
+    InquiryCreateInput,
+    InquiryUpdateInput,
+    InquiryWhereUniqueInput,
+} from "../generated/prisma/models/Inquiry.ts";
 
 const getInquiryList = async (req: AuthRequest, res: Response) => {
     try {
@@ -82,8 +85,101 @@ const createInquiry = async (req: AuthRequest, res: Response) => {
     }
 };
 
+const updateInquiry = async (req: AuthRequest<{ inquiryId: string }>, res: Response) => {
+    try {
+        const user = req.user;
+        if (!user) {
+            return res.status(403).json({ message: "로그인이 필요한 서비스입니다." });
+        }
+        const userId = user.id;
+        const inquiryId = Number(req.params.inquiryId);
+        if (isNaN(inquiryId)) {
+            return res.status(400).json({
+                message: "수정할 1:1 문의 글 ID 가 잘못되었습니다."
+            })
+        }
+
+        // 기존 정보를 조회해서 조건에 맞으면 통과, 아니면 실패
+        const inquiry = await inquiryService.getInquiry(userId, inquiryId);
+        if (!inquiry || inquiry.deletedAt || inquiry.userId !== user.id || inquiry.answer) {
+            res.status(403).json({
+                message: "1:1 문의를 수정할 권한이 없습니다.",
+            });
+        }
+
+        const input: InquiryUpdateInput = {
+            ...req.body,
+        };
+
+        const where: InquiryWhereUniqueInput = {
+            id: inquiryId,
+            userId: userId,
+        };
+
+        const result = await inquiryService.updateInquiry(input, where);
+        return res.status(200).json({
+            message: "1:1 문의 수정이 완료되었습니다.",
+            data: result,
+        });
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: "1:1 문의 수정 중 서버 오류가 발생되었습니다.",
+        });
+        return;
+    }
+};
+
+const deleteInquiry = async (req: AuthRequest<{ inquiryId: string }>, res: Response) => {
+    try {
+        const user = req.user;
+        if (!user) {
+            return res.status(403).json({ message: "로그인이 필요한 서비스입니다." });
+        }
+        const userId = user.id;
+        const inquiryId = Number(req.params.inquiryId);
+        if (isNaN(inquiryId)) {
+            return res.status(400).json({
+                message: "삭제할 1:1 문의 글 ID 가 잘못되었습니다.",
+            });
+        }
+
+        // 기존 정보를 조회해서 조건에 맞으면 통과, 아니면 실패
+        const inquiry = await inquiryService.getInquiry(userId, inquiryId);
+        if (!inquiry || inquiry.deletedAt || inquiry.userId !== user.id || inquiry.answer) {
+            res.status(403).json({
+                message: "1:1 문의를 삭제할 권한이 없습니다.",
+            });
+        }
+
+        const input: InquiryUpdateInput = {
+            deletedAt: new Date(),
+        };
+
+        const where: InquiryWhereUniqueInput = {
+            id: inquiryId,
+            userId: userId,
+        };
+
+        const result = await inquiryService.updateInquiry(input, where);
+        return res.status(200).json({
+            message: "1:1 문의 삭제가 완료되었습니다.",
+            data: result,
+        });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({
+            message: "1:1 문의 삭제 중 서버 오류가 발생되었습니다.",
+        });
+        return;
+    }
+}
+
 export default {
     getInquiryList,
     getInquiry,
     createInquiry,
+    updateInquiry,
+    deleteInquiry,
 };

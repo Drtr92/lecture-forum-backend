@@ -1,5 +1,10 @@
 import prisma from "../config/prisma.ts";
-import { InquiryCreateInput, InquiryWhereInput } from "../generated/prisma/models/Inquiry.ts";
+import {
+    InquiryCreateInput,
+    InquiryUpdateInput,
+    InquiryWhereInput,
+    InquiryWhereUniqueInput,
+} from "../generated/prisma/models/Inquiry.ts";
 
 
 const getInquiryList = async (userId: number, page: number, size: number) => {
@@ -42,8 +47,21 @@ const createInquiry = async (input: InquiryCreateInput) => {
     });
 };
 
+const updateInquiry = async (input: InquiryUpdateInput, where: InquiryWhereUniqueInput) => {
+    return await prisma.inquiry.update({
+        data: input,
+        where,
+    });
+}
+
+const deleteInquiry = async (inquiryId: number) => {
+
+}
+
 export default {
     getInquiryList,
     getInquiry,
     createInquiry,
+    updateInquiry,
+    deleteInquiry,
 }
