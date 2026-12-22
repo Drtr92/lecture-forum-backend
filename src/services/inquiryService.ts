@@ -36,7 +36,8 @@ const getInquiry = async (userId: number, inquiryId: number) => {
     return await prisma.inquiry.findUnique({
         where: {
             id: inquiryId,
-            userId
+            userId,
+            deletedAt: null,
         },
     });
 }
