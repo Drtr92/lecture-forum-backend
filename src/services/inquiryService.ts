@@ -40,6 +40,7 @@ const getInquiry = async (inquiryId: number, userId?: number) => {
         where: {
             id: inquiryId,
             ...(userId && { userId }),
+            deletedAt: null,
         },
     });
 };
