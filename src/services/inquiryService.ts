@@ -21,6 +21,14 @@ const getInquiryList = async (page: number, size: number, userId?: number) => {
         orderBy: { id: "desc" },
         take: size,
         skip: (page - 1) * size,
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    nickname: true,
+                }
+            }
+        }
     });
 
     const count = await prisma.inquiry.count({
@@ -42,6 +50,14 @@ const getInquiry = async (inquiryId: number, userId?: number) => {
             ...(userId && { userId }),
             deletedAt: null,
         },
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    nickname: true,
+                }
+            }
+        }
     });
 };
 
