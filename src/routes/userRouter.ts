@@ -11,7 +11,7 @@ import { updatePasswordSchema } from "../schemas/user/updatePassword.ts";
 
 const router = Router();
 
-router.get("/", authenticate, userController.getMe)
+router.get("/", authenticate, userController.getMe);
 // /create -> 회원가입 담당
 router.post("/create", validate(createUserSchema), userController.createUser);
 
